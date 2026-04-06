@@ -2,17 +2,15 @@
 
 Dictionnaire Wolof - Français - Anglais avec contribution communautaire, modération et mini-jeux pédagogiques.
 
-[![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?style=for-the-badge&logo=laravel)](https://laravel.com)
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react)](https://reactjs.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org)
-[![Inertia.js](https://img.shields.io/badge/Inertia.js-2-9553E9?style=for-the-badge)](https://inertiajs.com)
-
 ## 1) Résumé rapide
 
 - Objectif: préserver et diffuser le lexique Wolof.
 - Public: consultation, recherche et apprentissage.
 - Communauté: proposition de mots/exemples + système de modération.
 - Admin: gestion des thèmes, mots, utilisateurs, signalements.
+- Cette version est une amélioration du site existant, avec ajout de certaines fonctionnalités issues de l'app mobile.
+- Projet existant en production: https://www.baatukaay.com/
+- Versions mobiles disponibles: Baatukaay sur App Store et Play Store.
 
 ## 2) Stack technique
 
@@ -44,7 +42,6 @@ Le projet suit une séparation en couches:
 - Image Aléatoire
 - Compter en Wolof
 
-
 ### Administration
 
 - Mots: création, édition, validation/rejet, suppression
@@ -52,6 +49,8 @@ Le projet suit une séparation en couches:
 - Thèmes et signalements: gestion complète
 
 ## 5) Installation (5 minutes)
+
+> Note: le fichier SQLite est déjà fourni dans le projet: `database/database.sqlite`.
 
 ### Prérequis
 
@@ -78,16 +77,27 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-3. Préparer la base et les liens fichiers
+3. Configurer la base de données SQLite
+
+Par défaut, `.env` utilise SQLite.
+
+- Option A (rapide): utiliser la base fournie `database/database.sqlite`
+- Option B (recréer la base): exécuter les migrations + seeders
 
 ```bash
+# Option B uniquement
 php artisan migrate
 php artisan db:seed --class=ThemeSeeder
 php artisan db:seed --class=WordVariantSeeder
+```
+
+4. Créer le lien de stockage
+
+```bash
 php artisan storage:link
 ```
 
-4. Lancer l'application
+5. Lancer l'application
 
 ```bash
 # Terminal 1
