@@ -96,6 +96,8 @@ class WordController extends Controller
     {
         $this->authorize('create', Word::class);
 
+        $isGuestContribution = $request->user() === null;
+
         $authorId = $request->user()?->id;
 
         if ($authorId === null) {
@@ -119,6 +121,13 @@ class WordController extends Controller
                 'message' => 'Mot créé avec succès!',
                 'word' => WordResource::make($word->load('author')),
             ], 201);
+        }
+
+        // Un invité ne peut pas voir un mot non approuvé sur la page détail.
+        // On évite donc une redirection vers /words/{id} qui provoquerait un 403.
+        if ($isGuestContribution) {
+            return redirect()->route('words.create')
+                ->with('success', 'Mot créé avec succès! Il sera examiné par un modérateur.');
         }
 
         return redirect()->route('words.show', $word)
