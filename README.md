@@ -107,38 +107,3 @@ php artisan serve
 npm run dev
 ```
 
-## 6) Commandes utiles
-
-```bash
-# Build frontend (production)
-npm run build
-
-# Vérification tests backend
-php artisan test
-
-# Rejouer toutes les migrations (attention: reset des données)
-php artisan migrate:fresh --seed
-```
-
-## 7) Routes (exemples)
-
-- Web public: pages dictionnaire + jeux
-- Admin: `/admin/*`
-- API: `/api/*`
-
-Exemples API:
-
-- `GET /api/words`
-- `POST /api/words`
-- `PATCH /api/words/{id}/approve`
-
-## 8) État du projet pour rendu
-
-- Architecture en couches en place
-- Données variantes consolidées sur `word_variants`
-- CRUD admin utilisateurs disponible (création incluse)
-- Frontend buildable (`npm run build`)
-
-## 9) Auteur / Contexte
-
-Projet académique Laravel (dictionnaire trilingue + apprentissage interactif).
