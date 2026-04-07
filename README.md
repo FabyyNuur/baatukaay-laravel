@@ -6,9 +6,9 @@ Dictionnaire Wolof - Français - Anglais avec contribution communautaire, modér
 
 ## Aperçu
 
-|                Connexion                |                  Tableau de Bord                  |
-| :-------------------------------------: | :-----------------------------------------------: |
-| ![Home](public/storage/images/home.png) | ![Dashboard](public/storage/images/dashboard.png) |
+|            Connexion            |              Tableau de Bord              |
+| :-----------------------------: | :---------------------------------------: |
+| ![Home](public/images/home.png) | ![Dashboard](public/images/dashboard.png) |
 
 ---
 
