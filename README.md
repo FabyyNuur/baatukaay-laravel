@@ -2,6 +2,16 @@
 
 Dictionnaire Wolof - Français - Anglais avec contribution communautaire, modération et mini-jeux pédagogiques.
 
+---
+
+## Aperçu
+
+|                Connexion                |                  Tableau de Bord                  |
+| :-------------------------------------: | :-----------------------------------------------: |
+| ![Home](public/storage/images/home.png) | ![Dashboard](public/storage/images/dashboard.png) |
+
+---
+
 ## 1) Résumé rapide
 
 - Objectif: préserver et diffuser le lexique Wolof.
@@ -106,4 +116,3 @@ php artisan serve
 # Terminal 2
 npm run dev
 ```
-
